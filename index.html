@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unduh Berdua v1.1 — Ruang Privat Khusus Pasangan</title>
+  <meta
+    name="description"
+    content="Unduh aplikasi Android Berdua v1.1. Ruang privat khusus dua akun dengan penautan QR & kode unik, obrolan foto 24 jam, streak harian, mood, catatan bersama, dan kalender momen."
+  />
+  <meta property="og:title" content="Unduh Berdua v1.1 — Ruang Privat Khusus Pasangan" />
+  <meta
+    property="og:description"
+    content="Aplikasi privat khusus pasangan untuk Android. Terhubung lewat QR atau kode unik satu arah."
+  />
+  <meta name="theme-color" content="#FDF8F6" />
+  <link rel="icon" type="image/jpeg" href="./berdua-icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --canvas: #fdf8f6;
+      --surface: #ffffff;
+      --surface-soft: #f6ece8;
+      --line: #eadbd5;
+      --ink: #2f2426;
+      --ink-muted: #746266;
+      --rose: #b85d6e;
+      --rose-hover: #9f4b5b;
+      --rose-soft: #f5e2e6;
+      --sage: #52705e;
+      --sage-soft: #e4ece7;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar Contract: 3 clean zones separated by gap */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(253, 248, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a {
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--rose);
+    }
+
+    .btn-header {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .btn-header:hover {
+      background: var(--rose-hover);
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 40px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 64px 0 72px;
+      }
+      .hero-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 48px;
+        align-items: center;
+      }
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .app-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--rose-soft);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta-line {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      background: var(--rose);
+      color: #ffffff;
+      border: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .download-feedback {
+      min-height: 24px;
+      font-size: 0.8125rem;
+      color: var(--sage);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .download-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-notes {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px 24px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-notes strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Interactive Phone Preview Panel */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+    }
+
+    .preview-tab {
+      min-height: 40px;
+      padding: 6px 8px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .preview-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .preview-stage {
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeSlide 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .preview-kicker {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .preview-big-num {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mood-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .mood-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: all 150ms ease;
+    }
+
+    .mood-btn.selected {
+      background: var(--rose-soft);
+      border-color: rgba(184, 93, 110, 0.35);
+      color: #8f3f4f;
+      font-weight: 600;
+    }
+
+    .streak-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-mini {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-mini.done {
+      background: var(--sage-soft);
+      color: #3f5d4b;
+    }
+
+    /* Chat preview bubbles */
+    .chat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .bubble {
+      max-width: 84%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .bubble.partner {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.mine {
+      align-self: flex-end;
+      background: var(--rose);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-meta {
+      font-size: 0.6875rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      align-self: flex-end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* QR preview */
+    .pair-demo-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .pair-code-text {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-header {
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-size: 0.8125rem;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.2;
+      text-wrap: balance;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    /* Asymmetric Capabilities Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      .span-4 { grid-column: span 4; }
+      .span-6 { grid-column: span 6; }
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feature-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Install Guide Interactive Stepper */
+    .install-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .install-layout {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+      }
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .step-btn.active {
+      background: var(--rose-soft);
+      border-color: rgba(184, 93, 110, 0.35);
+    }
+
+    .step-index {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--rose);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .step-detail {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .step-detail h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .step-detail p {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    /* Release Notes Toggle */
+    .release-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .release-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .changelog-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .changelog-list strong {
+      color: var(--ink);
+    }
+
+    /* Dedication & Final CTA Band */
+    .bottom-cta {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .dedication-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 28ch;
+      margin: 0 auto 24px;
+      text-wrap: balance;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .preview-stage { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar Contract: Brand — Nav Links — Primary CTA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">Berdua</a>
+
+      <nav class="nav-links" aria-label="Navigasi halaman">
+        <a href="#pratinjau">Pratinjau</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-pasang">Cara Pasang</a>
+        <a href="#rilis">Rilis v1.1</a>
+      </nav>
+
+      <a
+        href="https://github.com/UsupDev/Berdua-App/releases/download/v1.1/Berdua.apk"
+        download="Berdua-v1.1.apk"
+        class="btn-header"
+        data-download-btn
+      >
+        Unduh APK
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="app-identity">
+              <div class="app-icon-wrap" id="icon-container">
+                <img
+                  src="./berdua-icon.jpg"
+                  alt="Ikon Aplikasi Berdua"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentElement.innerHTML='<svg width=\'32\' height=\'32\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#B85D6E\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\'/></svg>';"
+                />
+              </div>
+              <div>
+                <p class="meta-line">Android APK · Versi 1.1 · Khusus Berdua</p>
+                <p style="font-size: 0.9375rem; font-weight: 600; color: var(--ink);">
+                  Ruang Privat Khusus Pasangan
+                </p>
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              Satu ruang kecil yang tenang untuk berbagi kabar setiap hari
+            </h1>
+
+            <p class="hero-desc">
+              Masuk dengan akun Google di masing-masing HP, cukup satu orang yang memindai QR atau memasukkan kode unik, lalu nikmati obrolan 24 jam, streak harian, mood, catatan bersama, dan hitungan hari jadian.
+            </p>
+
+            <div class="cta-row">
+              <a
+                href="https://github.com/UsupDev/Berdua-App/releases/download/v1.1/Berdua.apk"
+                download="Berdua-v1.1.apk"
+                class="btn-primary"
+                data-download-btn
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Unduh Berdua.apk (v1.1)</span>
+              </a>
+
+              <button type="button" class="btn-secondary" id="copy-link-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span id="copy-link-label">Salin Tautan APK</span>
+              </button>
+            </div>
+
+            <div class="download-feedback" id="download-feedback" role="status" aria-live="polite"></div>
+
+            <div class="hero-notes">
+              <div>
+                <strong>Rilis Terbaru</strong>
+                <span>Versi 1.1 · Berdua.apk</span>
+              </div>
+              <div>
+                <strong>Login Aman</strong>
+                <span>Akun Google Native Android</span>
+              </div>
+              <div>
+                <strong>Privasi Terjaga</strong>
+                <span>Chat & foto hilang otomatis 24 jam</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Mini App Preview -->
+          <aside class="preview-card" id="pratinjau" aria-label="Pratinjau interaktif aplikasi Berdua">
+            <div class="preview-tabs" role="tablist">
+              <button type="button" class="preview-tab active" data-tab="beranda" role="tab" aria-selected="true">
+                Beranda
+              </button>
+              <button type="button" class="preview-tab" data-tab="chat" role="tab" aria-selected="false">
+                Chat 24j
+              </button>
+              <button type="button" class="preview-tab" data-tab="pairing" role="tab" aria-selected="false">
+                QR & Kode
+              </button>
+              <button type="button" class="preview-tab" data-tab="pengaturan" role="tab" aria-selected="false">
+                Pengaturan
+              </button>
+            </div>
+
+            <div class="preview-stage" id="preview-stage">
+              <!-- Populated by JS -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Dibuat khusus untuk berdua</p>
+          <h2 class="section-title">Semua hal kecil yang menjaga kalian tetap dekat</h2>
+          <p class="section-sub">
+            Tanpa feed publik, tanpa iklan, dan tanpa notifikasi dari orang lain. Hanya ruang pribadi milik kalian berdua.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card span-7">
+            <span class="feature-num">01</span>
+            <h3 class="feature-title">Penautan QR Code & Kode Unik Satu Arah</h3>
+            <p class="feature-desc">
+              Cukup satu HP yang memindai QR lewat kamera atau mengetik kode unik 6 karakter. Di HP pasangan akan langsung muncul popup konfirmasi Terima & Terhubung.
+            </p>
+          </article>
+
+          <article class="feature-card span-5">
+            <span class="feature-num">02</span>
+            <h3 class="feature-title">Streak Harian & Mood</h3>
+            <p class="feature-desc">
+              Jaga api kebersamaan tiap hari lewat tombol check-in atau kirim chat, ping kangen, dan update mood dengan catatan singkat.
+            </p>
+          </article>
+
+          <article class="feature-card span-5">
+            <span class="feature-num">03</span>
+            <h3 class="feature-title">Obrolan & Foto 24 Jam</h3>
+            <p class="feature-desc">
+              Kirim pesan teks dan foto terkompresi yang hilang otomatis setelah 24 jam, lengkap dengan status Terkirim dan Dibaca yang akurat.
+            </p>
+          </article>
+
+          <article class="feature-card span-7">
+            <span class="feature-num">04</span>
+            <h3 class="feature-title">Catatan Bersama, To-Do, & Kalender Momen</h3>
+            <p class="feature-desc">
+              Simpan catatan penting yang bisa disematkan, daftar rencana kencan atau belanja, serta kalender hitung mundur hari spesial berdua.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Android Installation Guide -->
+    <section class="section" id="cara-pasang">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Panduan singkat</p>
+          <h2 class="section-title">Cara pasang APK di HP Android</h2>
+          <p class="section-sub">
+            Klik setiap langkah di bawah untuk melihat petunjuk singkat instalasi di Android.
+          </p>
+        </div>
+
+        <div class="install-layout">
+          <div class="step-list" role="tablist" aria-label="Langkah instalasi APK">
+            <button type="button" class="step-btn active" data-step="0">
+              <span class="step-index">01</span>
+              <span><strong>Unduh file Berdua.apk</strong></span>
+            </button>
+            <button type="button" class="step-btn" data-step="1">
+              <span class="step-index">02</span>
+              <span><strong>Izinkan sumber tidak dikenal</strong></span>
+            </button>
+            <button type="button" class="step-btn" data-step="2">
+              <span class="step-index">03</span>
+              <span><strong>Pasang, masuk Google, & tautkan</strong></span>
+            </button>
+          </div>
+
+          <div class="step-detail" id="step-detail">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release Notes -->
+    <section class="section" id="rilis">
+      <div class="container">
+        <div class="release-box">
+          <div class="release-head">
+            <div>
+              <p class="section-kicker">Catatan rilis</p>
+              <h2 class="section-title" style="margin-bottom: 0;">Pembaruan aplikasi</h2>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Pilih versi rilis">
+              <button type="button" class="seg-btn active" data-ver="1.1">Versi 1.1</button>
+              <button type="button" class="seg-btn" data-ver="1.0">Versi 1.0</button>
+            </div>
+          </div>
+
+          <ul class="changelog-list" id="changelog-list">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedication & Bottom Download CTA -->
+    <section class="bottom-cta">
+      <div class="container">
+        <p class="section-kicker">Persembahan spesial</p>
+        <p class="dedication-quote">
+          “aku persembahkan aplikasi ini buat kamu Sabila Kayla Fitri”
+        </p>
+        <a
+          href="https://github.com/UsupDev/Berdua-App/releases/download/v1.1/Berdua.apk"
+          download="Berdua-v1.1.apk"
+          class="btn-primary"
+          data-download-btn
+        >
+          <span>Unduh Berdua.apk Sekarang</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>Berdua v1.1 · Ruang privat khusus pasangan</span>
+        <div class="footer-links">
+          <a href="https://github.com/UsupDev/Berdua-App" target="_blank" rel="noopener noreferrer">
+            Repositori GitHub
+          </a>
+          <a href="https://github.com/UsupDev/Berdua-App/releases" target="_blank" rel="noopener noreferrer">
+            Semua Rilis
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const APK_URL = 'https://github.com/UsupDev/Berdua-App/releases/download/v1.1/Berdua.apk';
+
+    // 1. Download feedback & copy link handler
+    const feedbackEl = document.getElementById('download-feedback');
+    const copyBtn = document.getElementById('copy-link-btn');
+    const copyLabel = document.getElementById('copy-link-label');
+    let feedbackTimer = null;
+
+    function showFeedback(text) {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = text;
+      feedbackEl.classList.add('show');
+      if (feedbackTimer) clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        feedbackEl.classList.remove('show');
+      }, 4000);
+    }
+
+    document.querySelectorAll('[data-download-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showFeedback('Mengunduh Berdua.apk v1.1 dari GitHub Releases...');
+      });
+    });
+
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(APK_URL);
+          copyLabel.textContent = 'Tautan Tersalin';
+          showFeedback('Tautan unduhan berhasil disalin. Bagikan langsung ke HP pasanganmu.');
+          setTimeout(() => {
+            copyLabel.textContent = 'Salin Tautan APK';
+          }, 2200);
+        } catch {
+          showFeedback('Salin manual tautan: ' + APK_URL);
+        }
+      });
+    }
+
+    // 2. Interactive Phone Preview Stage
+    const previewStage = document.getElementById('preview-stage');
+    const previewTabs = document.querySelectorAll('.preview-tab');
+    let selectedMood = 'Sayang';
+    let streakChecked = false;
+    let streakNumber = 14;
+    let pingSentFeedback = false;
+
+    const MOODS = ['Sayang', 'Kangen', 'Senang', 'Tenang'];
+
+    function renderPreview(tab) {
+      if (!previewStage) return;
+
+      if (tab === 'beranda') {
+        previewStage.innerHTML = `
+          <div>
+            <p class="preview-kicker">Ruang Berdua · Simulasi Interaktif</p>
+            <div style="display:flex;align-items:baseline;gap:10px;">
+              <span class="preview-big-num">128</span>
+              <span style="font-family:var(--font-display);font-size:1.15rem;color:var(--ink-muted);">hari bersama</span>
+            </div>
+
+            <div class="streak-box">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;color:var(--ink);">
+                  <span class="tabular">${streakNumber}</span> hari beruntun
+                </div>
+                <div style="font-size:0.75rem;color:var(--ink-muted);">
+                  ${streakChecked ? 'Kamu sudah check-in hari ini' : 'Tekan tombol untuk coba check-in'}
+                </div>
+              </div>
+              <button type="button" id="demo-checkin-btn" class="btn-mini ${streakChecked ? 'done' : ''}">
+                ${streakChecked ? 'Sudah Check-in' : 'Check-in'}
+              </button>
+            </div>
+
+            <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:16px;">
+              Pilih mood hari ini: <strong style="color:var(--ink);">${selectedMood}</strong>
+            </p>
+            <div class="mood-grid">
+              ${MOODS.map(
+                (m) => `<button type="button" class="mood-btn ${m === selectedMood ? 'selected' : ''}" data-mood="${m}">${m}</button>`
+              ).join('')}
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:0.75rem;color:var(--sage);font-weight:500;">
+              ${pingSentFeedback ? 'Ping kangen terkirim ke layar pasangan.' : 'Kirim sapaan cepat ke pasanganmu'}
+            </span>
+            <button type="button" id="demo-ping-btn" class="btn-mini" style="background:var(--rose);">
+              Kirim Ping
+            </button>
+          </div>
+        `;
+
+        document.querySelectorAll('[data-mood]').forEach((el) => {
+          el.addEventListener('click', () => {
+            selectedMood = el.getAttribute('data-mood') || 'Sayang';
+            renderPreview('beranda');
+          });
+        });
+
+        const checkinBtn = document.getElementById('demo-checkin-btn');
+        if (checkinBtn) {
+          checkinBtn.addEventListener('click', () => {
+            if (!streakChecked) {
+              streakChecked = true;
+              streakNumber += 1;
+              renderPreview('beranda');
+            }
+          });
+        }
+
+        const pingBtn = document.getElementById('demo-ping-btn');
+        if (pingBtn) {
+          pingBtn.addEventListener('click', () => {
+            pingSentFeedback = true;
+            renderPreview('beranda');
+            setTimeout(() => {
+              pingSentFeedback = false;
+            }, 2200);
+          });
+        }
+      } else if (tab === 'chat') {
+        previewStage.innerHTML = `
+          <div>
+            <p class="preview-kicker">Obrolan Privat · Hilang otomatis dalam 24 jam</p>
+            <div class="chat-stack">
+              <div class="bubble partner">Lagi di mana? Jangan lupa makan siang yaa.</div>
+              <div class="bubble mine">Baru beres kerja nih, nanti sore aku kabari lagi ya sayang.</div>
+              <div class="bubble-meta">14.22 · Hilang 23j 58m · Dibaca</div>
+              <div class="bubble mine">Oke ditunggu!</div>
+              <div class="bubble-meta">14.25 · Hilang 23j 59m · Terkirim</div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:8px;">
+            Status hanya berubah menjadi <strong>Dibaca</strong> saat pasangan benar-benar membuka ruang chat.
+          </p>
+        `;
+      } else if (tab === 'pairing') {
+        previewStage.innerHTML = `
+          <div>
+            <p class="preview-kicker">Penautan Satu Arah · QR Code atau Kode Unik</p>
+            <div class="pair-demo-box">
+              <div style="font-size:0.75rem;color:var(--ink-muted);margin-bottom:6px;">Kode unik milikmu</div>
+              <div class="pair-code-text">SKF-29M</div>
+            </div>
+            <div style="padding:14px;border-radius:14px;background:var(--rose-soft);border:1px solid #e2bbc3;">
+              <div style="font-size:0.8125rem;font-weight:600;color:var(--ink);margin-bottom:4px;">
+                Notifikasi di HP Pasangan
+              </div>
+              <div style="font-size:0.78rem;color:#6b3742;">
+                Pasanganmu ingin terhubung menggunakan kode ini. Cukup tekan <strong>Terima & Terhubung</strong>.
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:12px;">
+            Tidak perlu kedua HP saling mengetik kode berulang kali.
+          </p>
+        `;
+      } else if (tab === 'pengaturan') {
+        previewStage.innerHTML = `
+          <div>
+            <p class="preview-kicker">Tab Pengaturan · Kontrol penuh ruang berdua</p>
+            <div style="display:grid;gap:10px;margin-top:10px;">
+              <div class="streak-box" style="margin-top:0;">
+                <span style="font-size:0.82rem;font-weight:500;">Edit Profil & Foto</span>
+                <span style="font-size:0.75rem;color:var(--ink-muted);">Nama, bio singkat</span>
+              </div>
+              <div class="streak-box" style="margin-top:0;">
+                <span style="font-size:0.82rem;font-weight:500;">Notifikasi Perangkat</span>
+                <span style="font-size:0.75rem;color:var(--sage);font-weight:600;">Aktif</span>
+              </div>
+              <div class="streak-box" style="margin-top:0;">
+                <span style="font-size:0.82rem;font-weight:500;">Versi Aplikasi</span>
+                <span class="tabular" style="font-size:0.75rem;color:var(--ink-muted);">v1.1.0</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:12px;">
+            Dilengkapi tombol lihat ulang pesan persembahan dan opsi lepas penautan akun.
+          </p>
+        `;
+      }
+    }
+
+    previewTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        previewTabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderPreview(btn.getAttribute('data-tab') || 'beranda');
+      });
+    });
+
+    renderPreview('beranda');
+
+    // 3. Interactive Install Steps
+    const INSTALL_STEPS = [
+      {
+        title: '01. Unduh file Berdua.apk',
+        body: 'Tekan tombol Unduh Berdua.apk (v1.1) di halaman ini. File akan tersimpan di folder Download pada HP Android kamu.',
+        note: 'Ukuran APK ringan dan aman diunduh langsung dari rilis resmi GitHub UsupDev/Berdua-App.',
+      },
+      {
+        title: '02. Izinkan pemasangan aplikasi',
+        body: 'Ketuk file Berdua.apk yang selesai diunduh. Jika Android menanyakan izin "Install unknown apps" / "Sumber tidak dikenal" untuk browser atau File Manager, aktifkan izinnya terlebih dahulu.',
+        note: 'Langkah ini wajar karena aplikasi dipasang langsung lewat APK di luar Play Store.',
+      },
+      {
+        title: '03. Masuk Google, lengkapi profil, & tautkan',
+        body: 'Buka aplikasi Berdua, masuk dengan akun Google di masing-masing HP, lengkapi nama & bio, lalu salah satu cukup scan QR atau ketik kode pasangan.',
+        note: 'Aktifkan izin notifikasi & kamera saat diminta agar ping kangen dan pemindai QR berjalan lancar.',
+      },
+    ];
+
+    const stepBtns = document.querySelectorAll('.step-btn');
+    const stepDetailEl = document.getElementById('step-detail');
+
+    function renderStep(idx) {
+      const item = INSTALL_STEPS[idx] || INSTALL_STEPS[0];
+      if (!stepDetailEl) return;
+      stepDetailEl.innerHTML = `
+        <div>
+          <h3>${item.title}</h3>
+          <p>${item.body}</p>
+        </div>
+        <div style="padding-top:14px;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--ink-muted);">
+          ${item.note}
+        </div>
+      `;
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stepBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const idx = Number(btn.getAttribute('data-step') || '0');
+        renderStep(idx);
+      });
+    });
+
+    renderStep(0);
+
+    // 4. Release Notes Switcher
+    const CHANGELOG = {
+      '1.1': [
+        '<strong>Ikon & Layar Splash Baru:</strong> Tampilan pembuka beranimasi lembut saat aplikasi dijalankan.',
+        '<strong>Penautan QR Code & Kode Unik Satu Arah:</strong> Cukup satu orang yang scan QR atau isi kode, lalu pasangan tinggal konfirmasi Terima.',
+        '<strong>Profil Awal & Tab Pengaturan:</strong> Lengkapi nama, bio, foto profil, cek status notifikasi, info aplikasi, dan surat perpisahan sebelum lepas penautan.',
+        '<strong>Streak Harian:</strong> Check-in harian bersama agar api kebersamaan tetap menyala.',
+        '<strong>Perbaikan Notifikasi & Status Baca:</strong> Notifikasi tampil di sistem Android dan status Dibaca hanya tercatat saat chat benar-benar dibuka.',
+      ],
+      '1.0': [
+        '<strong>Login Google Native Android:</strong> Masuk cepat menggunakan pemilih akun Google asli di HP.',
+        '<strong>Beranda Hari Jadian & Mood:</strong> Hitungan hari bersama, update mood, serta ping kangen real-time.',
+        '<strong>Chat & Foto 24 Jam:</strong> Obrolan privat dengan kompresi foto dan penghapusan otomatis 24 jam.',
+        '<strong>Catatan, To-Do, & Kalender Momen:</strong> Kelola rencana dan tanggal penting berdua.',
+      ],
+    };
+
+    const segBtns = document.querySelectorAll('.seg-btn');
+    const changelogList = document.getElementById('changelog-list');
+
+    function renderChangelog(ver) {
+      if (!changelogList) return;
+      const items = CHANGELOG[ver] || CHANGELOG['1.1'];
+      changelogList.innerHTML = items.map((html) => `<li>${html}</li>`).join('');
+    }
+
+    segBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderChangelog(btn.getAttribute('data-ver') || '1.1');
+      });
+    });
+
+    renderChangelog('1.1');
+  </script>
+</body>
+</html>
